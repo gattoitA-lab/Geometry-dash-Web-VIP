@@ -1,4 +1,3 @@
-
 function _editorDecodeTextObjectString(value) {
   if (typeof _decodeTextObjectString === "function") return _decodeTextObjectString(value);
   if (value === undefined || value === null) return "";
@@ -53,7 +52,7 @@ class LevelEditor {
     }
 
     const camSpeed = 15;
-    const cursors = this.input.keyboard.createCursorKeys();
+    const cursors = this._editorCursorKeys ||= this.input.keyboard.createCursorKeys();
 
     if (cursors.left.isDown) {
         this._cameraX -= camSpeed;
@@ -61,7 +60,7 @@ class LevelEditor {
         this._cameraX += camSpeed;
     }
 
-    if (cursors.up.isDown) {
+    if (window._kbDown.has("ArrowUp")) {
         this._cameraY -= camSpeed;
     } else if (cursors.down.isDown) {
         this._cameraY += camSpeed;
@@ -83,7 +82,7 @@ class LevelEditor {
         this._level?.resetUserCoinsForEditor?.();
     if (this._editorGridGraphics) this._editorGridGraphics.destroy();
     this._editorGridGraphics = this.add.graphics().setDepth(5);
-    const allObj = window.allobjects();
+    const allObj = this._rawEditorObjectDefs ||= window.allobjects();
     this._totalIds = Object.keys(allObj).length;
     this._editorPage = 0;
     this._maxPerPage = 12;
@@ -158,15 +157,15 @@ class LevelEditor {
         this._isDraggingSlider = false;
     });
 
-    this.input.keyboard.on('keydown-ONE', () => {
+    window.kbOnPress("editorTab1", () => {
         if (this._editorTextInputFocused) return;
         this._setEditorTab("build");
     });
-    this.input.keyboard.on('keydown-TWO', () => {
+    window.kbOnPress("editorTab2", () => {
         if (this._editorTextInputFocused) return;
         this._setEditorTab("edit");
     });
-    this.input.keyboard.on('keydown-THREE', () => {
+    window.kbOnPress("editorTab3", () => {
         if (this._editorTextInputFocused) return;
         this._setEditorTab("delete");
     });
@@ -176,26 +175,26 @@ class LevelEditor {
         this._moveObject(dx, dy);
     };
 
-    this.input.keyboard.on('keydown-W', (event) => {
+    window.kbOnPress("editorMoveUp", (event) => {
         event?.preventDefault?.();
         const amount = event.shiftKey ? 1 : 60;
         moveSelectedObjectsWithKey(0, -amount);
-    });
-    this.input.keyboard.on('keydown-A', (event) => {
+    }, true);
+    window.kbOnPress("editorMoveLeft", (event) => {
         event?.preventDefault?.();
         const amount = event.shiftKey ? 1 : 60;
         moveSelectedObjectsWithKey(-amount, 0);
-    });
-    this.input.keyboard.on('keydown-S', (event) => {
+    }, true);
+    window.kbOnPress("editorMoveDown", (event) => {
         event?.preventDefault?.();
         const amount = event.shiftKey ? 1 : 60;
         moveSelectedObjectsWithKey(0, amount);
-    });
-    this.input.keyboard.on('keydown-D', (event) => {
+    }, true);
+    window.kbOnPress("editorMoveRight", (event) => {
         event?.preventDefault?.();
         const amount = event.shiftKey ? 1 : 60;
         moveSelectedObjectsWithKey(amount, 0);
-    });
+    }, true);
 
     this._createEditorGui();
   }
@@ -257,27 +256,29 @@ class LevelEditor {
     });
 
     const tabX = (screenWidth / 2) - 475;
-    const tabYStart = screenHeight - 150;
-    const tabSpacing = 55;
+    const tabY = screenHeight - 100;
+    const tabScale = 1.15;
+    const tabGapX = 80 * tabScale;
+    const tabGapY = 88 * tabScale;
 
-    this._separatorLeft = this.add.image(tabX + 100, screenHeight - 100, "GJ_GameSheet03", "edit_vLine_001.png");
+    this._separatorLeft = this.add.image(tabX + tabGapX / 2 + 42 * tabScale + 12, screenHeight - 100, "GJ_GameSheet03", "edit_vLine_001.png");
     this._toolbox.add(this._separatorLeft);
 
     this._separatorRight = this.add.image(centerX + 375, screenHeight - 100, "GJ_GameSheet03", "edit_vLine_001.png");
     this._toolbox.add(this._separatorRight);
 
     const tabs = [
-        { id: "build", frame: "edit_buildBtn_001.png" },
-        { id: "edit", frame: "edit_editBtn_001.png" },
-        { id: "delete", frame: "edit_deleteBtn_001.png" }
+        { id: "build", frame: "buildBtnOff.png", x: tabX - tabGapX / 2, y: tabY - tabGapY / 2, dx: 0, dy: 0 },
+        { id: "edit", frame: "editBtnOff.png", x: tabX + tabGapX / 2, y: tabY - tabGapY / 2, dx: 5, dy: 0 },
+        { id: "delete", frame: "deleteBtnOff.png", x: tabX - tabGapX / 2, y: tabY + tabGapY / 2, dx: 0, dy: 0 }
     ];
 
     this._tabButtons = {};
-    tabs.forEach((tab, i) => {
-        const btn = this.add.image(tabX, tabYStart + (i * tabSpacing), "GJ_GameSheet03", tab.frame).setInteractive();
+    tabs.forEach(tab => {
+        const btn = this.add.image(tab.x + tab.dx, tab.y + tab.dy, "GJ_EditorSheet01", tab.frame).setScale(tabScale).setInteractive();
         this._toolbox.add(btn);
         this._tabButtons[tab.id] = btn;
-        this._makeBouncyButton(btn, 1, () => {
+        this._makeBouncyButton(btn, tabScale, () => {
             this._setEditorTab(tab.id);
         });
     });
@@ -640,6 +641,28 @@ class LevelEditor {
     this._level.resetEnterEffectTriggers();
     this._level.resetSpawnTriggers();
     this._level.resetMoveTriggers();
+    this._level.resetStopTriggers?.();
+    this._level.resetFollowPlayerYTriggers?.();
+    this._level.resetFollowTriggers?.();
+    this._level.resetToggleTriggers?.();
+    this._level.resetAnimationTriggers?.();
+    this._level.resetShakeTriggers?.();
+    this._level.resetChannelBlending?.();
+    this._level.resetPlayerVisibilityTriggers?.();
+    this._level.resetOnDeathTriggers?.();
+    this._level.resetTouchTriggers?.();
+    this._level.resetPickupTriggers?.();
+    this._level.resetCountTriggers?.();
+    this._level.resetCollisionTriggers?.();
+    this._level.resetInstantCountTriggers?.();
+    this._level.resetTimeWarpTriggers();
+    this._level.checkToggleTriggers?.(0);
+    this._level.checkPickupTriggers?.(0, this._colorManager);
+    this._level.checkCountTriggers?.(0, this._colorManager);
+    this._level.checkCollisionTriggers?.(0);
+    this._level.checkInstantCountTriggers?.(0, this._colorManager);
+    this._level.checkOnDeathTriggers?.(0);
+    this._level.checkTouchTriggers?.(0);
     this._level.resetVisibility();
 
     this._colorManager.reset();
@@ -801,45 +824,21 @@ class LevelEditor {
 
 
   _hideEditorPlaytestGlowLayers() {
-    const hideForPlayer = (player) => {
-        if (!player) return;
-
-        const glowLayers = [
-            player._playerGlowLayer,
-            player._shipGlowLayer,
-            player._ballGlowLayer,
-            player._waveGlowLayer,
-            player._spiderGlowLayer,
-            player._robotGlowLayer,
-            player._birdGlowLayer
-        ];
-
-        if (!window.showEditorGlow) {
-            for (const layer of glowLayers) {
-                if (layer?.sprite) layer.sprite.setVisible(false);
-            }
-        }
-
-        if (player._dashAnimationSprite) {
-            player._dashAnimationSprite.setVisible(false);
-        }
+    if (!this._editorPlaytestActive) return;
+    const sync = (player) => {
+        if (!player || player.p.isDead || player._hidden) return;
+        player._applyPlayerTints();
+        player._syncModeIcons();
     };
-
-    hideForPlayer(this._player);
-    hideForPlayer(this._player2);
+    sync(this._player);
+    if (this._isDual) sync(this._player2);
   }
-
 
   _hideEditorPlaytestPlayer() {
     const hidePlayer = (player) => {
         if (!player) return;
-        player.setCubeVisible(false);
-        player.setShipVisible(false);
-        player.setBallVisible(false);
-        player.setWaveVisible(false);
-        player.setBirdVisible(false);
-        player.setSpiderVisible(false);
-        player.setRobotVisible(false);
+        player._applyHidden();
+        for (const emitter of [player._particleEmitter, player._flyParticleEmitter, player._flyParticle2Emitter, player._shipDragEmitter, player._landEmitter1, player._landEmitter2]) emitter?.killAll?.();
         player._hitboxTrail = [];
         if (player._hitboxGraphics?.clear) player._hitboxGraphics.clear();
     };
@@ -883,6 +882,12 @@ class LevelEditor {
                 layer.sprite.scaleX *= zoom;
                 layer.sprite.scaleY *= zoom;
             }
+            for (const flame of player?._swingFlames || []) {
+                flame.x = playerScreenX + (flame.x - playerScreenX) * zoom;
+                flame.y = anchorY + (flame.y - anchorY) * zoom;
+                flame.scaleX *= zoom;
+                flame.scaleY *= zoom;
+            }
             if (player?._dashAnimationSprite) {
                 player._dashAnimationSprite.x = playerScreenX + ((player._dashAnimationSprite.x - playerScreenX) * zoom);
                 player._dashAnimationSprite.y = anchorY + ((player._dashAnimationSprite.y - anchorY) * zoom);
@@ -896,8 +901,6 @@ class LevelEditor {
             scalePlayer(this._player2, (b(this._state2.y) * zoom) - this._cameraY);
         }
     }
-
-    this._hideEditorPlaytestGlowLayers();
   }
 
 
@@ -983,6 +986,8 @@ class LevelEditor {
         this._player.enterRobotMode();
     } else if (gamemode == 6) {
         this._player.enterSpiderMode();
+    } else if (gamemode == 7) {
+        this._player.enterSwingMode();
     }
 
     this._state.isMini = parseInt(pos.miniMode ?? 0, 10) === 1;
@@ -1036,6 +1041,8 @@ class LevelEditor {
       this._player.enterRobotMode();
     } else if (gamemode == 6) {
       this._player.enterSpiderMode();
+    } else if (gamemode == 7) {
+      this._player.enterSwingMode();
     }
 
     const getBool = (key) => parseInt(window.settingsMap?.[key] || "0", 10) === 1;
@@ -1095,6 +1102,7 @@ class LevelEditor {
     this._player2.setBallVisible(false);
     this._player2.setWaveVisible(false);
     this._player2.setBirdVisible(false);
+    this._player2.setSwingVisible(false);
     this._player2.setSpiderVisible(false);
     this._player2.setRobotVisible(false);
 
@@ -1207,17 +1215,21 @@ class LevelEditor {
     this._state.upKeyDown = true;
     this._state.upKeyPressed = true;
     this._state.queuedHold = true;
+    this._state._orbActivationConsumedForPress = false;
     if (this._isDual && this._state2 && !this._state2.isDead) {
         this._state2.upKeyDown = true;
         this._state2.upKeyPressed = true;
         this._state2.queuedHold = true;
+        this._state2._orbActivationConsumedForPress = false;
     }
 
     const primaryGravityBefore = !!this._state.gravityFlipped;
-    if (!this._state.isFlying && !this._state.isWave && !this._state.isUfo && this._state.canJump) {
+    if (!this._state.isFlying && !this._state.isWave && !this._state.isUfo && !this._state.isSwing && this._state.canJump) {
         this._player.updateJump(0);
     } else if (this._state.isUfo) {
-        this._player.updateJump(0);
+        if (!this._player._shouldPrioritizeUfoOrbInput?.()) {
+            this._player.updateJump(0);
+        }
     }
     const primaryGravityChanged = this._isDual && !!this._state.gravityFlipped !== primaryGravityBefore;
     let primaryGravitySynced = false;
@@ -1236,10 +1248,12 @@ class LevelEditor {
         const secondaryGravityBefore = !!this._state2.gravityFlipped;
         const secondaryBallInputGravity = this._state2.isBall && this._state2.upKeyPressed;
         const secondarySpiderInputGravity = this._state2.isSpider && this._state2.upKeyPressed;
-        if (!this._state2.isFlying && !this._state2.isWave && !this._state2.isUfo && this._state2.canJump) {
+        if (!this._state2.isFlying && !this._state2.isWave && !this._state2.isUfo && !this._state2.isSwing && this._state2.canJump) {
             this._player2.updateJump(0);
         } else if (this._state2.isUfo) {
-            this._player2.updateJump(0);
+            if (!this._player2._shouldPrioritizeUfoOrbInput?.()) {
+                this._player2.updateJump(0);
+            }
         }
         if (!!this._state2.gravityFlipped !== secondaryGravityBefore) {
             this._syncDualGlobalsFromSecondary?.({
@@ -1252,12 +1266,20 @@ class LevelEditor {
 
 
   _editorPlaytestRelease() {
+    this._state._spiderOrbInputLocked = false;
+    this._state2._spiderOrbInputLocked = false;
+    this._state.robotTouchedPad = true;
+    this._state2.robotTouchedPad = true;
     this._state.upKeyDown = false;
     this._state.upKeyPressed = false;
     this._state.queuedHold = false;
     this._state2.upKeyDown = false;
     this._state2.upKeyPressed = false;
     this._state2.queuedHold = false;
+    this._state.queuedHold = false;
+    this._state._orbActivationConsumedForPress = false;
+    this._state2.queuedHold = false;
+    this._state2._orbActivationConsumedForPress = false;
   }
 
 
@@ -1270,7 +1292,7 @@ class LevelEditor {
         obj === this._editorPlaytestPlayBtn
     );
     const pointerHeld = pointer.isDown && !overPlaytestControls;
-    const jumpHeld = this._spaceKey.isDown || this._upKey.isDown || this._wKey.isDown || this._lKey.isDown || pointerHeld;
+    const jumpHeld = window.kbIsDown("jump") || pointerHeld;
 
     if (jumpHeld && !this._spaceWasDown) {
         this._editorPlaytestPress();
@@ -1285,13 +1307,13 @@ class LevelEditor {
   _updateEditorPlaytest(deltaTime) {
     if (!this._editorPlaytestActive || this._editorPlaytestPaused) return;
 
-    this._updateEditorPlaytestInput();
     this._audio.update(deltaTime / 1000);
+    deltaTime *= this._level._timeWarp;
     this._state.mirrored = false;
     this._state2.mirrored = false;
     this._bg.setFlipX(false);
     this._refreshEditorPlaytestGlowVisibility();
-    this._level.updateEndPortalY(-this._cameraY, this._state.isFlying || this._state.isWave || this._state.isUfo);
+    this._level.updateEndPortalY(-this._cameraY, this._state.isFlying || this._state.isWave || this._state.isUfo || this._state.isSwing);
 
     let quantizedDelta = this._quantizeDelta(deltaTime);
     let subSteps = quantizedDelta > 0 ? Math.max(1, Math.round(quantizedDelta * 4)) : 0;
@@ -1300,6 +1322,8 @@ class LevelEditor {
     const subStepDelta = subSteps > 0 ? quantizedDelta / subSteps : 0;
     const verticalDelta = subStepDelta * d;
     const horizontalDelta = subStepDelta * playerSpeed * d;
+    const initialY = this._state.y;
+    const initialY2 = this._state2.y;
     const previousNoClip = window.noClip;
 
     window.noClip = false;
@@ -1308,11 +1332,15 @@ class LevelEditor {
         for (let i = 0; i < subSteps; i++) {
             this._state.lastY = this._state.y;
             this._physicsFrame++;
+            this._physicsTick = (this._physicsTick || 0) + 1;
+            this._updateEditorPlaytestInput();
             const dualInputState = {
                 upKeyDown: this._state.upKeyDown,
                 upKeyPressed: this._state.upKeyPressed,
-                queuedHold: this._state.queuedHold
+                queuedHold: this._state.queuedHold,
+                orbActivationConsumedForPress: !!this._state._orbActivationConsumedForPress
             };
+            const _bothBallsBefore = this._isDual && this._state.isBall && this._state2.isBall;
             const primaryGravityBefore = !!this._state.gravityFlipped;
             const primarySharedBefore = this._getDualSharedSignature?.(this._state);
             this._player.updateJump(verticalDelta);
@@ -1355,11 +1383,14 @@ class LevelEditor {
                         skipSpiderInputGravity: secondarySpiderInputGravity
                     });
                 }
+                if (!_bothBallsBefore && this._areDualBallsOverlapping()) {
+                    this._dualBallSpawnGravityLock = true;
+                }
                 this._resolveDualBallOverlap?.();
-                if (this._state2.isDead && !this._state.isDead) {
+                if (this._isDual && this._state2.isDead && !this._state.isDead) {
                     this._player.killPlayer();
                 }
-                if (this._state.isDead && !this._state2.isDead) {
+                if (this._isDual && this._state.isDead && !this._state2.isDead) {
                     this._player2.killPlayer();
                 }
                 this._ensureDualFlyBounds?.();
@@ -1367,29 +1398,29 @@ class LevelEditor {
 
             if (this._state.isDead) break;
 
-            if (!this._state.isFlying && !this._state.isWave && !this._state.isUfo) {
+            if (!this._state.isFlying && !this._state.isWave && !this._state.isUfo && !this._state.isSwing) {
                 if (this._state.isBall) {
                     const ballOnSurface = this._state.onGround || this._state.onCeiling;
-                    this._player.updateBallRoll(horizontalDelta, ballOnSurface);
+                    this._player.updateBallRoll(horizontalDelta, ballOnSurface, subStepDelta);
                 } else if (this._state.onGround) {
                     this._player.updateGroundRotation(verticalDelta);
-                } else if (this._player.rotateActionActive) {
-                    this._player.updateRotateAction(u);
                 } else if (this._state.isDashing) {
                     this._player.updateDashRotation(u);
+                } else if (this._player.rotateActionActive) {
+                    this._player.updateRotateAction(u);
                 }
             }
 
-            if (this._isDual && !this._state2.isDead && !this._state2.isFlying && !this._state2.isWave && !this._state2.isUfo) {
+            if (this._isDual && !this._state2.isDead && !this._state2.isFlying && !this._state2.isWave && !this._state2.isUfo && !this._state2.isSwing) {
                 if (this._state2.isBall) {
                     const ball2OnSurface = this._state2.onGround || this._state2.onCeiling;
-                    this._player2.updateBallRoll(horizontalDelta, ball2OnSurface);
+                    this._player2.updateBallRoll(horizontalDelta, ball2OnSurface, subStepDelta);
                 } else if (this._state2.onGround) {
                     this._player2.updateGroundRotation(verticalDelta);
-                } else if (this._player2.rotateActionActive) {
-                    this._player2.updateRotateAction(u);
                 } else if (this._state2.isDashing) {
                     this._player2.updateDashRotation(u);
+                } else if (this._player2.rotateActionActive) {
+                    this._player2.updateRotateAction(u);
                 }
             }
 
@@ -1405,17 +1436,174 @@ class LevelEditor {
                 this._player2._hitboxTrail.push({ x: this._playerWorldX, y: this._state2.y, rotation: this._player2._rotation, size: trailSize2, isWave: this._state2.isWave });
                 if (this._player2._hitboxTrail.length > 180) this._player2._hitboxTrail.shift();
             }
+            const playerX = this._playerWorldX;
+            const applyColorTrigger = (colorTrigger) => {
+                this._colorManager.triggerColor(colorTrigger.index, colorTrigger.color, colorTrigger.duration, colorTrigger.copy, colorTrigger.opacity);
+                this._level.setChannelBlending?.(colorTrigger.index, !!colorTrigger.blending);
+                if (colorTrigger.tintGround) {
+                    this._colorManager.triggerColor(gs, colorTrigger.color, colorTrigger.duration, colorTrigger.copy);
+                }
+            };
+            for (let colorTrigger of this._level.checkColorTriggers(playerX)) {
+                applyColorTrigger(colorTrigger);
+            }
+            if (this._level.checkTouchColorTriggers) {
+                for (let colorTrigger of this._level.checkTouchColorTriggers(playerX, this._state.y)) {
+                    applyColorTrigger(colorTrigger);
+                }
+                if (this._isDual && !this._state2.isDead) {
+                    for (let colorTrigger of this._level.checkTouchColorTriggers(playerX, this._state2.y)) {
+                        applyColorTrigger(colorTrigger);
+                    }
+                }
+            }
+
+            this._level.checkMoveTriggers(playerX);
+            this._level.checkSpawnTriggers(playerX);
+            if (this._level.checkTouchSpawnTriggers) {
+                this._level.checkTouchSpawnTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchSpawnTriggers(playerX, this._state2.y);
+                }
+            }
+            if (this._level.checkTouchMoveTriggers) {
+                this._level.checkTouchMoveTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchMoveTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.beginGroupTransformBatch();
+            this._level.stepMoveTriggers(subStepDelta / 60);
+            this._level.stepSpawnTriggers(subStepDelta / 60, this._colorManager);
+            this._level.checkAlphaTriggers(playerX);
+            if (this._level.checkTouchAlphaTriggers) {
+                this._level.checkTouchAlphaTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchAlphaTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.stepAlphaTriggers(subStepDelta / 60);
+            this._level.checkRotateTriggers(playerX);
+            this._level.stepRotateTriggers(subStepDelta / 60);
+            this._level.checkStopTriggers?.(playerX);
+            if (this._level.checkTouchStopTriggers) {
+                this._level.checkTouchStopTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchStopTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.checkFollowPlayerYTriggers?.(playerX);
+            if (this._level.checkTouchFollowPlayerYTriggers) {
+                this._level.checkTouchFollowPlayerYTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchFollowPlayerYTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.stepFollowPlayerYTriggers?.(subStepDelta / 60);
+            this._level.checkFollowTriggers?.(playerX);
+            if (this._level.checkTouchFollowTriggers) {
+                this._level.checkTouchFollowTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchFollowTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.stepFollowTriggers?.(subStepDelta / 60);
+            this._level.flushGroupTransformBatch();
+            this._level.checkToggleTriggers?.(playerX);
+            this._level.checkAnimationTriggers?.(playerX);
+            if (this._level.checkTouchAnimationTriggers) {
+                this._level.checkTouchAnimationTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchAnimationTriggers(playerX, this._state2.y);
+                }
+            }
+            if (this._level.checkTouchToggleTriggers) {
+                this._level.checkTouchToggleTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchToggleTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.checkShakeTriggers?.(playerX);
+            this._level.checkPlayerVisibilityTriggers?.(playerX);
+            this._level.checkTouchPlayerVisibilityTriggers?.(playerX, this._state.y);
+            if (this._isDual && !this._state2.isDead) this._level.checkTouchPlayerVisibilityTriggers?.(playerX, this._state2.y);
+            this._player?.setHidden?.(!!this._level.playerHidden);
+            if (this._isDual) this._player2?.setHidden?.(!!this._level.playerHidden);
+            if (this._level.checkTouchShakeTriggers) {
+                this._level.checkTouchShakeTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchShakeTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.checkOnDeathTriggers?.(playerX);
+            if (this._level.checkTouchOnDeathTriggers) {
+                this._level.checkTouchOnDeathTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchOnDeathTriggers(playerX, this._state2.y);
+                }
+            }
+            this._level.checkTouchTriggers?.(playerX);
+            if (this._level.checkTouchTouchTriggers) {
+                this._level.checkTouchTouchTriggers(playerX, this._state.y);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchTouchTriggers(playerX, this._state2.y);
+                }
+            }
+            const isHoldingInput = Boolean(this._state?.upKeyDown);
+            const isPressedInput = Boolean(this._state?.upKeyPressed);
+            let p2HoldingInput = false;
+            let p2PressedInput = false;
+            if (this._isDual && !this._state2?.isDead) {
+                p2HoldingInput = Boolean(this._state2?.upKeyDown);
+                p2PressedInput = Boolean(this._state2?.upKeyPressed);
+            }
+            if (!this._level.isTouchTriggerDualMode?.()) {
+                p2HoldingInput = false;
+                p2PressedInput = false;
+            }
+            this._level.stepTouchTriggers?.(isHoldingInput, isPressedInput, p2HoldingInput, p2PressedInput, this._colorManager);
+            this._level.checkPickupTriggers?.(playerX, this._colorManager);
+            if (this._level.checkTouchPickupTriggers) {
+                this._level.checkTouchPickupTriggers(playerX, this._state.y, this._colorManager);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchPickupTriggers(playerX, this._state2.y, this._colorManager);
+                }
+            }
+            this._level.checkCountTriggers?.(playerX, this._colorManager);
+            this._level.checkCollisionTriggers?.(playerX);
+            this._level.updateCollisionTriggers?.();
+            if (this._level.checkTouchCountTriggers) {
+                this._level.checkTouchCountTriggers(playerX, this._state.y, this._colorManager);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchCountTriggers(playerX, this._state2.y, this._colorManager);
+                }
+            }
+            this._level.checkInstantCountTriggers?.(playerX, this._colorManager);
+            if (this._level.checkTouchInstantCountTriggers) {
+                this._level.checkTouchInstantCountTriggers(playerX, this._state.y, this._colorManager);
+                if (this._isDual && !this._state2.isDead) {
+                    this._level.checkTouchInstantCountTriggers(playerX, this._state2.y, this._colorManager);
+                }
+            }
+            this._level.checkPulseTriggers(playerX);
+            this._level.stepPulseTriggers(subStepDelta / 60, this._colorManager);
+            this._level.checkTimeWarpTriggers(playerX, this._state.y, this._isDual && !this._state2.isDead ? this._state2.y : null);
+            this._colorManager.step(subStepDelta / 60);
+            this._level.applyShakeToOffsets?.(this.time.now);
         }
     } finally {
         window.noClip = previousNoClip;
     }
 
     if (this._state.isDead) {
+        this._level.triggerOnDeath?.(this._colorManager);
         this._drawEditorPlaytestTrailPoint();
         this._stopEditorPlaytest(true);
         return;
     }
 
+    this._state.lastY = initialY;
+    if (this._isDual) this._state2.lastY = initialY2;
     this._state.ignorePortals = false;
     this._state2.ignorePortals = false;
 
@@ -1430,62 +1618,23 @@ class LevelEditor {
     this._level.topContainer.x = -this._cameraX;
     this._level.topContainer.y = -this._cameraY;
 
-    const playerX = this._playerWorldX;
-    const applyColorTrigger = (colorTrigger) => {
-        this._colorManager.triggerColor(colorTrigger.index, colorTrigger.color, colorTrigger.duration);
-        if (colorTrigger.tintGround) {
-            this._colorManager.triggerColor(gs, colorTrigger.color, colorTrigger.duration);
-        }
-    };
-    for (let colorTrigger of this._level.checkColorTriggers(playerX)) {
-        applyColorTrigger(colorTrigger);
-    }
-    if (this._level.checkTouchColorTriggers) {
-        for (let colorTrigger of this._level.checkTouchColorTriggers(playerX, this._state.y)) {
-            applyColorTrigger(colorTrigger);
-        }
-        if (this._isDual && !this._state2.isDead) {
-            for (let colorTrigger of this._level.checkTouchColorTriggers(playerX, this._state2.y)) {
-                applyColorTrigger(colorTrigger);
-            }
-        }
-    }
-
-    this._level.checkMoveTriggers(playerX);
-    this._level.checkSpawnTriggers(playerX);
-    if (this._level.checkTouchSpawnTriggers) {
-        this._level.checkTouchSpawnTriggers(playerX, this._state.y);
-        if (this._isDual && !this._state2.isDead) {
-            this._level.checkTouchSpawnTriggers(playerX, this._state2.y);
-        }
-    }
-    if (this._level.checkTouchMoveTriggers) {
-        this._level.checkTouchMoveTriggers(playerX, this._state.y);
-        if (this._isDual && !this._state2.isDead) {
-            this._level.checkTouchMoveTriggers(playerX, this._state2.y);
-        }
-    }
-    this._level.stepMoveTriggers(deltaTime / 1000);
-    this._level.stepSpawnTriggers(deltaTime / 1000, this._colorManager);
-    this._level.checkAlphaTriggers(playerX);
-    this._level.stepAlphaTriggers(deltaTime / 1000);
-    this._level.checkRotateTriggers(playerX);
-    this._level.stepRotateTriggers(deltaTime / 1000);
-    this._level.checkPulseTriggers(playerX);
-    this._level.stepPulseTriggers(deltaTime / 1000, this._colorManager);
-    this._colorManager.step(deltaTime / 1000);
     this._level.stepGroundAnimation(deltaTime / 1000);
     this._level.applyColorChannels(this._colorManager);
     this._bg.setTint(this._colorManager.getHex(fs));
     this._level.setGroundColor(this._colorManager.getHex(gs));
     this._level.updateVisibility(this._cameraX);
     this._level.updateObjectDebugIds();
+    window.BeastAnim.update(this, deltaTime);
     this._refreshEditorPlaytestGlowVisibility();
 
-    if (this._state.isFlying) {
+    if (this._state.isSwing) {
+        this._player.updateSwingRotation(quantizedDelta);
+    } else if (this._state.isFlying) {
         this._player.updateShipRotation(quantizedDelta);
     }
-    if (this._isDual && this._state2.isFlying && !this._state2.isDead) {
+    if (this._isDual && this._state2.isSwing && !this._state2.isDead) {
+        this._player2.updateSwingRotation(quantizedDelta);
+    } else if (this._isDual && this._state2.isFlying && !this._state2.isDead) {
         this._player2.updateShipRotation(quantizedDelta);
     }
 
@@ -1528,11 +1677,7 @@ class LevelEditor {
     Object.keys(this._tabButtons).forEach(id => {
         const isSelected = this._editorTab === id;
         const btn = this._tabButtons[id];
-        let frameName = btn.frame.name.replace("SBtn", "Btn");
-        if (isSelected) {
-            frameName = frameName.replace("Btn", "SBtn");
-        }
-        btn.setFrame(frameName);
+        btn.setFrame(`${id}Btn${isSelected ? "On" : "Off"}.png`);
     });
   }
 
@@ -1629,6 +1774,7 @@ class LevelEditor {
 
         if (this._level && this._level._applyVisualProps) {
             this._level._applyVisualProps(this, spr, frame, previewObj, colorData);
+            spr.clearTint();
         }
 
         if (extra.blendMode !== undefined) {
@@ -1837,7 +1983,7 @@ class LevelEditor {
     if (this._categoryContainer) this._categoryContainer.destroy();
 
     const OBJECT_CATEGORIES = [
-        { id: "blocks",  icon: "tab1", types: ["solid", "soliddeco"] },
+        { id: "blocks",  icon: "tab1", types: ["solid", "soliddeco", "dblock"] },
         { id: "slopes",  icon: "tab6", types: ["slope"] },
         { id: "hazards", icon: "tab2", types: ["hazard", "spike"] },
         { id: "orbs",    icon: "tab3", types: ["ring", "pad", "portal", "speed", "coin"] },
@@ -1850,7 +1996,7 @@ class LevelEditor {
     this._gridContainer = this.add.container(0, 0);
     this._toolbox.add(this._gridContainer);
     
-    const allObjectsData = window.allobjects();
+    const allObjectsData = this._rawEditorObjectDefs ||= window.allobjects();
     const itemsForGrid = [];
     this._currentBuildCategory = this._currentBuildCategory || "blocks";
 
@@ -2143,6 +2289,7 @@ class LevelEditor {
         syncTriggerPosition(this._level?._rotateTriggers);
         syncTriggerPosition(this._level?._pulseTriggers);
         syncTriggerPosition(this._level?._spawnTriggers);
+        syncTriggerPosition(this._level?._timeWarpTriggers);
     }
 
     const sortTriggers = (list) => {
@@ -2155,6 +2302,7 @@ class LevelEditor {
     sortTriggers(this._level?._rotateTriggers);
     sortTriggers(this._level?._pulseTriggers);
     sortTriggers(this._level?._spawnTriggers);
+    sortTriggers(this._level?._timeWarpTriggers);
 
     this._refreshEditorCollisionCaches();
   }
@@ -2171,9 +2319,26 @@ class LevelEditor {
 
         if (!saveObj) continue;
 
+        const objectDef = getObjectFromId(saveObj.id);
+        const offsetX = Number(objectDef?.editorOffsetX ?? objectDef?.offsetX) || 0;
+        const offsetY = Number(objectDef?.editorOffsetY ?? objectDef?.offsetY) || 0;
+        const oldRad = (saveObj.rot || 0) * Math.PI / 180;
+        const rad = degrees * Math.PI / 180;
+        const newRad = oldRad + rad;
+
+        const oldX = offsetX * Math.cos(oldRad) + offsetY * Math.sin(oldRad);
+        const oldY = -offsetX * Math.sin(oldRad) + offsetY * Math.cos(oldRad);
+        const pivotX = (saveObj.x - oldX) * 2;
+        const pivotY = b((saveObj.y - oldY) * 2);
+
+        saveObj.x += offsetX * Math.cos(newRad) + offsetY * Math.sin(newRad) - oldX;
+        saveObj.y += -offsetX * Math.sin(newRad) + offsetY * Math.cos(newRad) - oldY;
+
         saveObj.rot = (saveObj.rot || 0) + degrees;
 
         if (saveObj._raw) {
+            saveObj._raw["2"] = String(saveObj.x);
+            saveObj._raw["3"] = String(saveObj.y);
             saveObj._raw["6"] = String(saveObj.rot);
         }
 
@@ -2189,6 +2354,25 @@ class LevelEditor {
         if (sprites) {
             for (const s of sprites) {
                 if (!s) continue;
+                if (offsetX || offsetY) {
+                    for (const [xKey, yKey] of [["x", "y"], ["_eeWorldX", "_eeBaseY"], ["_origWorldX", "_origBaseY"], ["_eeInitialWorldX", "_eeInitialBaseY"], ["_eeMoveBaseWorldX", "_eeMoveBaseBaseY"]]) {
+                        if (s[xKey] === undefined || s[yKey] === undefined) continue;
+                        const x = s[xKey] - pivotX;
+                        const y = s[yKey] - pivotY;
+                        s[xKey] = pivotX + x * Math.cos(rad) - y * Math.sin(rad);
+                        s[yKey] = pivotY + x * Math.sin(rad) + y * Math.cos(rad);
+                    }
+                    if (s._eeVisOffX !== undefined || s._eeVisOffY !== undefined) {
+                        const x = s._eeVisOffX || 0;
+                        const y = s._eeVisOffY || 0;
+                        s._eeVisOffX = x * Math.cos(rad) - y * Math.sin(rad);
+                        s._eeVisOffY = x * Math.sin(rad) + y * Math.cos(rad);
+                    }
+                    if (s._eeInitialRotationRad !== undefined) {
+                        s._eeInitialRotationRad += rad;
+                    }
+                    this._level._refreshSpriteSection(s);
+                }
                 if (s._eeEditorTrigger) {
                     const triggerTargets = [];
                     if (s._eeTriggerSprite) triggerTargets.push(s._eeTriggerSprite);
@@ -2663,8 +2847,13 @@ class LevelEditor {
   _updateEditorGrid() {
     if (!this._editorGridGraphics) return;
     const g = this._editorGridGraphics;
-    g.clear();
     const zoom = this._editorZoom || 1.0;
+    const floor = this._editorPlaytestActive ? this._level?.getFloorY?.() : null;
+    const ceiling = this._editorPlaytestActive ? this._level?.getCeilingY?.() : null;
+    const prev = this._editorGridRenderState;
+    if (prev && prev.g === g && prev.x === this._cameraX && prev.y === this._cameraY && prev.zoom === zoom && prev.w === screenWidth && prev.h === screenHeight && prev.floor === floor && prev.ceiling === ceiling && prev.playtest === this._editorPlaytestActive) return;
+    this._editorGridRenderState = {g, x: this._cameraX, y: this._cameraY, zoom, w: screenWidth, h: screenHeight, floor, ceiling, playtest: this._editorPlaytestActive};
+    g.clear();
     const gridSize = 60;
     g.lineStyle(1, 0x000000, 0.4);
 
@@ -2686,7 +2875,7 @@ class LevelEditor {
     }
     let worldGroundY = -20 + (60 * 8);
     if (this._editorPlaytestActive && this._level?.getFloorY) {
-        const floorY = this._level.getFloorY();
+        const floorY = floor;
         if (floorY !== null && floorY !== undefined && Number.isFinite(floorY)) {
             worldGroundY = b(floorY);
         }
@@ -3261,6 +3450,18 @@ class LevelEditor {
         };
     }
 
+    const initial = this._level && this._level._initialColors && this._level._initialColors[channelId];
+
+    if (initial) {
+        return { r: initial.r, g: initial.g, b: initial.b };
+    }
+
+    const resolved = this._colorManager && this._colorManager.getColor && this._colorManager.getColor(channelId);
+
+    if (resolved) {
+        return { r: resolved.r, g: resolved.g, b: resolved.b };
+    }
+
     return fallback;
   }
 
@@ -3355,7 +3556,7 @@ class LevelEditor {
             const newBgH = this.textures.get(bgKey).source?.[0]?.height;
 
             if (newBgH) {
-                this._bgInitY = newBgH - screenHeight - o;
+                this._bgInitY = newBgH - screenHeight - o + levelBgOffset;
             }
         }
     } else if (key === "kA7") {
@@ -5100,7 +5301,7 @@ class LevelEditor {
     const saveObj = this._getEditorSaveObjectForObjectId(selectedObjectIds[0]);
     if (!saveObj) return false;
     const objectDef = getObjectFromId(saveObj.id);
-    return !!(objectDef && objectDef.type === triggerType);
+    return !!(objectDef && (objectDef.type === triggerType || this._isEditorToggleOrbId(saveObj.id)));
   }
 
 
@@ -5271,6 +5472,7 @@ class LevelEditor {
     updateTriggerList(this._level._rotateTriggers);
     updateTriggerList(this._level._pulseTriggers);
     updateTriggerList(this._level._spawnTriggers);
+    updateTriggerList(this._level._timeWarpTriggers);
 
     if (this._level.updateTriggerEditorVisuals) this._level.updateTriggerEditorVisuals();
   }
@@ -6017,9 +6219,12 @@ class LevelEditor {
     if (!saveObj) return;
 
     const objectDef = getObjectFromId(saveObj.id);
-    if (!objectDef || objectDef.type !== triggerType) return;
+    const isToggleOrb = this._isEditorToggleOrbId(saveObj.id);
+    if (!objectDef || (objectDef.type !== triggerType && !isToggleOrb)) return;
 
-    if (this._isEditorColorTriggerId(saveObj.id)) {
+    if (isToggleOrb || this._isEditorToggleTriggerId(saveObj.id)) {
+        this._openEditorToggleOptionsPopup(saveObj);
+    } else if (this._isEditorColorTriggerId(saveObj.id)) {
         this._openEditorColorTriggerOptionsPopup(saveObj);
     } else if (this._isEditorMoveTriggerId(saveObj.id)) {
         this._openEditorMoveTriggerOptionsPopup(saveObj);
@@ -6078,6 +6283,8 @@ class LevelEditor {
     updateList(this._level?._rotateTriggers);
     updateList(this._level?._pulseTriggers);
     updateList(this._level?._spawnTriggers);
+    updateList(this._level?._toggleTriggers);
+    this._syncEditorToggleOrbColliders(saveObj);
     this._refreshSelectedTriggerTargetLabel();
     this._level?.updateTriggerEditorVisuals?.();
   }
@@ -6103,6 +6310,7 @@ class LevelEditor {
         if (!trigger || trigger.uid !== linkedId) continue;
         if (rawKey === "11") trigger.touchTriggered = !!enabled;
         if (rawKey === "62") trigger.spawnTriggered = !!enabled;
+        if (rawKey === "56") trigger.activate = !!enabled;
         if (rawKey === "58") trigger.lockX = !!enabled;
         if (rawKey === "59") trigger.lockY = !!enabled;
         if (rawKey === "302") trigger.lockCameraX = !!enabled;
@@ -6116,6 +6324,9 @@ class LevelEditor {
     updateList(this._level?._rotateTriggers);
     updateList(this._level?._pulseTriggers);
     updateList(this._level?._spawnTriggers);
+    updateList(this._level?._timeWarpTriggers);
+    updateList(this._level?._toggleTriggers);
+    this._syncEditorToggleOrbColliders(saveObj);
     this._level?.updateTriggerEditorVisuals?.();
   }
 
@@ -6951,6 +7162,196 @@ class LevelEditor {
   }
 
 
+  _openEditorToggleOptionsPopup(saveObj) {
+    if (!saveObj) return;
+    this._closeEditorObjectOptionsPopup();
+
+    const isOrb = this._isEditorToggleOrbId(saveObj.id);
+    const sw = screenWidth;
+    const sh = screenHeight;
+    const panelW = 640;
+    const panelH = isOrb ? 440 : 520;
+    const root = this.add.container(0, 0).setScrollFactor(0).setDepth(2550);
+    this._editorObjectOptionsPopup = root;
+
+    const blocker = this.add.rectangle(0, 0, sw, sh, 0x000000, 0.45).setOrigin(0).setInteractive();
+    root.add(blocker);
+
+    const inner = this.add.container(sw / 2, sh / 2 + 6);
+    root.add(inner);
+
+    const corner = this.textures.exists("GJ_square01") ? this.textures.get("GJ_square01").source[0].width * 0.325 : 24;
+    inner.add(this._drawScale9(0, 0, panelW, panelH, "GJ_square01", corner, 0xffffff, 1));
+    inner.add(this.add.bitmapText(0, -(panelH / 2) + 40, "bigFont", isOrb ? "Toggle Orb" : "Toggle Group", 35).setOrigin(0.5));
+
+    const focusedInputs = [];
+    const stopInputEvent = (event) => {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+      event?.stopImmediatePropagation?.();
+    };
+    const blurAll = (commit = false) => focusedInputs.forEach(input => input.blur(commit));
+
+    const makeStepperInput = ({ x, y, label, getValue, setValue }) => {
+      inner.add(this.add.bitmapText(x, y - 56, "goldFont", label, 27).setOrigin(0.5));
+      const inputW = 102;
+      const inputH = 58;
+      const bg = this.add.graphics();
+      const text = this.add.bitmapText(x, y, "bigFont", "", 32).setOrigin(0.5).setTint(0xffffff);
+      const hit = this.add.rectangle(x, y, inputW, inputH + 4, 0xffffff, 0.001).setOrigin(0.5).setInteractive();
+      const leftArrow = this.add.image(x - 88, y + 1, "GJ_GameSheet03", "edit_leftBtn_001.png").setScale(0.9).setInteractive();
+      const rightArrow = this.add.image(x + 88, y + 1, "GJ_GameSheet03", "edit_leftBtn_001.png").setScale(0.9).setFlipX(true).setInteractive();
+      inner.add([bg, text, hit, leftArrow, rightArrow]);
+      let focused = false;
+      let valueText = String(getValue());
+      let beforeFocus = valueText;
+      const normalize = (raw) => Math.max(0, Math.min(9999, parseInt(raw, 10) || 0));
+      const render = () => {
+        bg.clear();
+        bg.fillStyle(0x000000, 0.43);
+        bg.fillRoundedRect(x - inputW / 2, y - inputH / 2, inputW, inputH, 10);
+        if (!focused) valueText = String(normalize(getValue()));
+        text.setText(`${focused ? valueText : String(normalize(getValue()))}${focused ? "|" : ""}`);
+      };
+      const commit = () => { setValue(normalize(valueText)); render(); };
+      const blur = (commitValue = false) => {
+        if (!focused) return;
+        if (commitValue) commit();
+        focused = false;
+        if (!focusedInputs.some(input => input !== entry && input.focused())) this._editorTextInputFocused = false;
+        render();
+      };
+      const cancel = () => {
+        if (!focused) return;
+        valueText = beforeFocus;
+        focused = false;
+        if (!focusedInputs.some(input => input !== entry && input.focused())) this._editorTextInputFocused = false;
+        render();
+      };
+      const focus = (pointer) => {
+        blurAll(true);
+        valueText = String(normalize(getValue()));
+        beforeFocus = valueText;
+        focused = true;
+        this._editorTextInputFocused = true;
+        render();
+        stopInputEvent(pointer?.event);
+      };
+      const isInside = (pointer) => Math.abs(pointer.x - (sw / 2 + x)) <= inputW / 2 && Math.abs(pointer.y - (sh / 2 + 6 + y)) <= (inputH + 4) / 2;
+      const stepValue = (delta) => { blur(true); setValue(normalize(getValue()) + delta); render(); };
+      hit.on("pointerdown", focus);
+      this._makeBouncyButton(leftArrow, 0.9, () => stepValue(-1));
+      this._makeBouncyButton(rightArrow, 0.9, () => stepValue(1));
+      const entry = {
+        focused: () => focused,
+        blur,
+        cancel,
+        isInside,
+        handleKey: (event) => {
+          if (!focused) return false;
+          if (event.key === "Enter") blur(true);
+          else if (event.key === "Backspace") { valueText = valueText.slice(0, -1); render(); }
+          else if (/^[0-9]$/.test(event.key) && valueText.length < 5) { valueText += event.key; render(); }
+          else if (event.key.length !== 1) return false;
+          return true;
+        },
+        render
+      };
+      focusedInputs.push(entry);
+      render();
+      return entry;
+    };
+
+    const targetInput = makeStepperInput({
+      x: 0,
+      y: -70,
+      label: "Group ID",
+      getValue: () => this._getEditorTriggerTargetGroup(saveObj),
+      setValue: (value) => this._setEditorTriggerTargetGroup(saveObj, value)
+    });
+
+    const makeToggle = (x, y, label, key) => {
+      const row = this.add.container(x, y);
+      const check = this.add.image(0, 0, "GJ_GameSheet03", "GJ_checkOff_001.png").setScale(0.82).setInteractive();
+      const text = this.add.bitmapText(42, -2, "bigFont", label, 23).setOrigin(0, 0.5).setInteractive();
+      row.add([check, text]);
+      inner.add(row);
+      const refresh = () => {
+        const checked = this._getEditorTriggerBool(saveObj, key);
+        check.setTexture("GJ_GameSheet03", checked ? "GJ_checkOn_001.png" : "GJ_checkOff_001.png");
+      };
+      const toggle = () => {
+        blurAll(true);
+        this._setEditorTriggerBool(saveObj, key, !this._getEditorTriggerBool(saveObj, key));
+        refresh();
+      };
+      this._makeBouncyButton(check, 0.82, toggle);
+      text.on("pointerdown", toggle);
+      refresh();
+      return { refresh };
+    };
+
+    makeToggle(-240, 50, "Activate Group", 56);
+    if (isOrb) {
+      makeToggle(-240, 120, "Multi Activate", 99);
+    } else {
+      makeToggle(-240, 120, "Touch\nTrigger", 11);
+      makeToggle(-240, 190, "Spawn\nTrigger", 62);
+    }
+
+    this._editorGroupInputPointerDownHandler = (pointer) => {
+      if (!this._editorObjectOptionsPopup) return;
+      const focusedInput = focusedInputs.find(entry => entry.focused());
+      if (!focusedInput) return;
+      if (focusedInput.isInside(pointer)) return;
+      focusedInput.blur(true);
+    };
+    this.input.on("pointerdown", this._editorGroupInputPointerDownHandler);
+
+    this._editorObjectOptionsKeyHandler = (event) => {
+      if (!this._editorObjectOptionsPopup) return;
+      if (event.key === "Escape") {
+        const focusedInput = focusedInputs.find(entry => entry.focused());
+        if (focusedInput) focusedInput.cancel();
+        else this._closeEditorObjectOptionsPopup();
+        stopInputEvent(event);
+        return;
+      }
+      const focusedInput = focusedInputs.find(entry => entry.focused());
+      if (!focusedInput) return;
+      if (focusedInput.handleKey(event)) stopInputEvent(event);
+    };
+    window.addEventListener("keydown", this._editorObjectOptionsKeyHandler);
+
+    targetInput.render?.();
+    this._makeEditorOkButton(inner, 0, (panelH / 2) - 48, "OK", () => {
+      blurAll(true);
+      this._closeEditorObjectOptionsPopup();
+    });
+  }
+
+
+  _isEditorToggleTriggerId(id) {
+    return parseInt(id ?? 0, 10) === 1049;
+  }
+
+
+  _isEditorToggleOrbId(id) {
+    return parseInt(id ?? 0, 10) === 3644;
+  }
+
+
+  _syncEditorToggleOrbColliders(saveObj) {
+    if (!saveObj || !this._isEditorToggleOrbId(saveObj.id)) return;
+    const linkedId = Number.isInteger(saveObj._eeObjectId) ? saveObj._eeObjectId : window.editorSelectedObject;
+    for (const col of this._level?.objects || []) {
+      if (!col || col._eeObjectId !== linkedId || col.orbId !== 3644) continue;
+      col._raw = saveObj._raw;
+      col.multiActivate = String(saveObj._raw?.[99] ?? "0") === "1";
+    }
+  }
+
+
   _isEditorColorTriggerTouchTriggered(saveObj) {
     return String(saveObj?._raw?.[11] ?? saveObj?._raw?.["11"] ?? "0") === "1";
   }
@@ -7015,6 +7416,7 @@ class LevelEditor {
     updateList(this._level?._rotateTriggers);
     updateList(this._level?._pulseTriggers);
     updateList(this._level?._spawnTriggers);
+    updateList(this._level?._timeWarpTriggers);
 
     if (this._level?.updateTriggerEditorVisuals) this._level.updateTriggerEditorVisuals();
   }
@@ -8480,7 +8882,7 @@ class LevelEditor {
             cb: async () => { 
                 this._showEditorPauseMenu(false);
                 this._stopEditorPlaytest?.();
-                this._saveEditorLevel();
+                if (!this._saveEditorLevel()) return;
                 const savedRecord = this._getCurrentEditorLevelRecord?.().level || null;
                 window._createdLevelReturnToView = {
                     createdId: savedRecord?.createdId ?? window.currentlevel?.[2] ?? window._onlineLevelId,
@@ -8496,7 +8898,7 @@ class LevelEditor {
         { 
             text: "Save and Exit", 
             cb: async () => { 
-                this._saveEditorLevel();
+                if (!this._saveEditorLevel()) return;
                 await returnToLevelView(true);
             } 
         },
@@ -8607,9 +9009,42 @@ _serializeObject(object) {
   objectData[3] = String(object.y ?? 0);
   objectData[4] = object.flipX ? "1" : "0";
   objectData[5] = object.flipY ? "1" : "0";
-  objectData[6] = String(object.rot ?? 0);
 
-  objectData[32] = String(object.scale ?? 1);
+  const dropKey = (key) => {
+    delete objectData[key];
+    delete objectData[String(key)];
+  };
+  const numberOr = (value, fallback) => {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  };
+
+  const rotation = numberOr(object.rot, 0);
+  const warp = numberOr(object.warp, 0);
+  if (warp) {
+    dropKey(6);
+    objectData[131] = String(rotation - warp / 2);
+    objectData[132] = String(rotation + warp / 2);
+  } else {
+    objectData[6] = String(rotation);
+    dropKey(131);
+    dropKey(132);
+  }
+
+  const uniformScale = numberOr(object.scale, 1);
+  const scaleX = numberOr(object.scaleX, uniformScale);
+  const scaleY = numberOr(object.scaleY, uniformScale);
+  const hadAxisScale = object._raw?.[128] !== undefined || object._raw?.["128"] !== undefined
+    || object._raw?.[129] !== undefined || object._raw?.["129"] !== undefined;
+  if (scaleX !== scaleY || hadAxisScale) {
+    dropKey(32);
+    objectData[128] = String(scaleX);
+    objectData[129] = String(scaleY);
+  } else {
+    objectData[32] = String(scaleX);
+    dropKey(128);
+    dropKey(129);
+  }
 
   objectData[20] = String(object.editorLayer ?? object._raw?.[20] ?? object._raw?.["20"] ?? 0);
   objectData[24] = String(object.zLayer ?? 0);
@@ -8690,7 +9125,13 @@ _serializeObject(object) {
             createdLevels[levelIndex].song = this._editorPendingSongName || createdLevels[levelIndex].song;
         }
 
-        localStorage.setItem("created_levels", JSON.stringify(createdLevels));
+        try {
+            window.gameCache.setItemWithQuotaRecovery("created_levels", JSON.stringify(createdLevels));
+        } catch (err) {
+            console.error("Failed to save editor level", err);
+            alert("Could not save this level because browser storage is full. Free up browser storage and try again.");
+            return false;
+        }
 
         window._onlineLevelString = createdLevels[levelIndex].levelString;
         window._onlineLevelName = createdLevels[levelIndex].levelName;
@@ -8699,6 +9140,7 @@ _serializeObject(object) {
         this._editorPendingSongId = undefined;
         this._editorPendingSongName = undefined;
     }
+    return true;
   }
 
 
@@ -8932,6 +9374,10 @@ LevelEditor.methodNames = [
   "_setEditorSpawnTriggerRandomDelay",
   "_openEditorMoveTriggerOptionsPopup",
   "_openEditorSpawnTriggerOptionsPopup",
+  "_openEditorToggleOptionsPopup",
+  "_isEditorToggleTriggerId",
+  "_isEditorToggleOrbId",
+  "_syncEditorToggleOrbColliders",
   "_isEditorColorTriggerTouchTriggered",
   "_setEditorColorTriggerTouchTriggered",
   "_isEditorTriggerSpawnTriggered",

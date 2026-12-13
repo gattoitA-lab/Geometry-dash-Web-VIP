@@ -1,13 +1,7 @@
 // -1: No color
-// 1: P Color
-// 2: P Color 2
-// 1000: Background Color
-// 1001: Ground Color
-// 1002: Line Color
-// 1003: 3DL Color
-// 1004: Object Color
-// 1006: Glow
-// 1011: Detail Color For animated blocks (ill add some later)
+// 1004: player color 1
+// 1006: player color 2
+// 1010: black
 
 window.allobjects = function() {
   return {
@@ -26,7 +20,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "1": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_01_001.png",
     "gridW": 1,
@@ -36,7 +30,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "2": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_02_001.png",
     "gridW": 1,
@@ -46,7 +40,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "3": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_03_001.png",
     "gridW": 1,
@@ -56,7 +50,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "4": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_04_001.png",
     "gridW": 1,
@@ -75,7 +69,7 @@ window.allobjects = function() {
     "default_z_order": -7
   },
   "6": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_06_001.png",
     "gridW": 1,
@@ -85,7 +79,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "7": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "square_07_001.png",
     "gridW": 1,
@@ -95,7 +89,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "8": {
-    "can_color": false,
+    "can_color": true,
     "type": "hazard",
     "frame": "spike_01_001.png",
     "gridW": 1,
@@ -242,6 +236,7 @@ window.allobjects = function() {
     ]
   },
   "15": {
+    "can_color": true,
     "type": "deco",
     "frame": "rod_01_001.png",
     "gridW": 0,
@@ -250,9 +245,10 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "rod_ball_01_001.png",
+        "can_color": true,
+        "color_channel": 1005,
         "localDy": -62,
         "blend": "additive",
-        "tint": 327424,
         "z": 1,
         "audioScale": true
       }
@@ -263,17 +259,19 @@ window.allobjects = function() {
     "editorOffsetY": 6,
   },
   "16": {
+    "can_color": true,
     "type": "deco",
     "frame": "rod_02_001.png",
     "gridW": 0,
     "gridH": 0,
-    "z": -6,
+    "z": 1,
     "children": [
       {
         "frame": "rod_ball_01_001.png",
+        "can_color": true,
+        "color_channel": 1005,
         "localDy": -46.5,
         "blend": "additive",
-        "tint": 327424,
         "z": 1,
         "audioScale": true
       }
@@ -284,6 +282,7 @@ window.allobjects = function() {
     "editorOffsetY": -1.8,
   },
   "17": {
+    "can_color": true,
     "type": "deco",
     "frame": "rod_03_001.png",
     "gridW": 0,
@@ -292,9 +291,10 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "rod_ball_01_001.png",
+        "can_color": true,
+        "color_channel": 1005,
         "localDy": -32.5,
         "blend": "additive",
-        "tint": 327424,
         "z": 1,
         "audioScale": true
       }
@@ -311,7 +311,7 @@ window.allobjects = function() {
     "gridH": 0,
     "blend": "additive",
     "can_color": true,
-    "default_base_color_channel": 1,
+    "default_base_color_channel": 1005,
     "default_detail_color_channel": 1,
     "default_z_layer": 3,
     "default_z_order": 9
@@ -323,7 +323,7 @@ window.allobjects = function() {
     "gridH": 0,
     "blend": "additive",
     "can_color": true,
-    "default_base_color_channel": 1,
+    "default_base_color_channel": 1005,
     "default_detail_color_channel": 1,
     "default_z_layer": 3,
     "default_z_order": 9
@@ -334,7 +334,8 @@ window.allobjects = function() {
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 327424,
+    "can_color": true,
+    "default_base_color_channel": 1005,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
@@ -345,7 +346,8 @@ window.allobjects = function() {
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 327424,
+    "can_color": true,
+    "default_base_color_channel": 1005,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
@@ -576,7 +578,7 @@ window.allobjects = function() {
     "default_z_order": 12
   },
   "39": {
-    "can_color": false,
+    "can_color": true,
     "type": "hazard",
     "frame": "spike_02_001.png",
     "gridW": 1,
@@ -593,14 +595,15 @@ window.allobjects = function() {
   "40": {
     "type": "solid",
     "frame": "plank_01_001.png",
-    "can_color": false,
+    "can_color": true,
     "gridW": 1,
     "gridH": 0.5,
     "editorOffsetY": 8.15, //WE CAN FINALLY MOVE SHIT!!! <3
     "children": [
       {
         "frame": "plank_01_color_001.png",
-        "tint": 0
+        "tint": 0,
+        "can_color": false
       }
     ],
     "default_detail_color_channel": -1,
@@ -608,13 +611,13 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "41": {
-    "can_color": false,
+    "can_color": true,
     "type": "deco",
     "frame": "chain_01_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "default_base_color_channel": 1,
+    "default_base_color_channel": 1005,
     "default_z_layer": 3,
     "default_z_order": 9,
     "editorOffsetY": 20,
@@ -710,28 +713,31 @@ window.allobjects = function() {
     ]
   },
   "48": {
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "d_cloud_01_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 64511,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
   },
   "49": {
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "d_cloud_02_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 64511,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
   },
   "50": {
+    "can_color": true,
+    "default_base_color_channel": 1006,
+    "blend": "additive",
     "type": "deco",
     "frame": "none",
     "gridW": 0,
@@ -741,6 +747,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "rod_ball_01_001.png",
         "z": 1,
         "audioScale": true
@@ -748,6 +756,8 @@ window.allobjects = function() {
     ],
   },
   "51": {
+    "can_color": true,
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "none",
     "gridW": 0,
@@ -757,6 +767,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "rod_ball_02_001.png",
         "z": 1,
         "audioScale": true
@@ -764,6 +776,8 @@ window.allobjects = function() {
     ]
   },
   "52": {
+    "can_color": true,
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "none",
     "gridW": 0,
@@ -773,6 +787,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "rod_ball_03_001.png",
         "z": 1,
         "audioScale": true
@@ -780,17 +796,20 @@ window.allobjects = function() {
     ]
   },
   "53": {
+    "can_color": true,
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "none",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 64511,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "d_ball_04_001.png",
         "z": 1,
         "audioScale": true
@@ -811,6 +830,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "d_ball_05_001.png",
         "z": 1,
         "audioScale": true
@@ -899,6 +920,8 @@ window.allobjects = function() {
     "enterEffect": 11
   },
   "60": {
+    "can_color": true,
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "none",
     "gridW": 0,
@@ -908,6 +931,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "d_ball_06_001.png",
         "z": 1,
         "audioScale": true
@@ -933,7 +958,7 @@ window.allobjects = function() {
   "62": {
     "type": "solid",
     "frame": "square_b_01_001.png",
-    "can_color": false,
+    "can_color": true,
     "black": true,
     "gridW": 1,
     "gridH": 0.5,
@@ -945,7 +970,7 @@ window.allobjects = function() {
   "63": {
     "type": "solid",
     "frame": "square_b_02_001.png",
-    "can_color": false,
+    "can_color": true,
     "black": true,
     "gridW": 1,
     "gridH": 0.5,
@@ -956,7 +981,7 @@ window.allobjects = function() {
   "64": {
     "type": "solid",
     "frame": "square_b_03_001.png",
-    "can_color": false,
+    "can_color": true,
     "black": true,
     "gridW": 1,
     "gridH": 0.5,
@@ -969,7 +994,7 @@ window.allobjects = function() {
   "65": {
     "type": "solid",
     "frame": "square_b_04_001.png",
-    "can_color": false,
+    "can_color": true,
     "black": true,
     "gridW": 1,
     "gridH": 0.5,
@@ -981,7 +1006,7 @@ window.allobjects = function() {
   "66": {
     "type": "solid",
     "frame": "square_b_05_001.png",
-    "can_color": false,
+    "can_color": true,
     "black": true,
     "gridW": 1,
     "gridH": 0.5,
@@ -1013,7 +1038,7 @@ window.allobjects = function() {
     "editorOffsetY": 7.1,
   },
   "69": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "blockOutline_01_001.png",
     "gridW": 1,
@@ -1032,7 +1057,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "70": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "lightsquare_01_02_001.png",
     "gridW": 1,
@@ -1051,7 +1076,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "71": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "blockOutline_03_001.png",
     "gridW": 1,
@@ -1070,7 +1095,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "72": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "blockOutline_06_001.png",
     "gridW": 1,
@@ -1099,7 +1124,7 @@ window.allobjects = function() {
     "default_z_order": -7
   },
   "74": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "blockOutline_04_001.png",
     "gridW": 1,
@@ -1118,7 +1143,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "75": {
-    "can_color": false,
+    "can_color": true,
     "type": "solid",
     "frame": "blockOutline_05_001.png",
     "gridW": 1,
@@ -1142,7 +1167,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "76": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "square_d_05_001.png",
@@ -1182,7 +1207,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "77": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "square_d_05_001.png",
@@ -1204,7 +1229,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "78": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "square_d_05_001.png",
@@ -1392,7 +1417,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "87": {
-    "can_color": true,
+        "can_color": true,
     "default_base_color_channel": 1005,
     "frame": "d_cogwheel_03_001.png",
     "glow_frame": "d_cogwheel_03_glow_001.png",
@@ -1426,10 +1451,11 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "90": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -1448,10 +1474,11 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "91": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -1470,10 +1497,11 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "92": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -1492,10 +1520,11 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "93": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -1527,10 +1556,11 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "95": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -1549,16 +1579,18 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "96": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "block005b_05_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
       },
       {
         "frame": "blockOutline_05_001.png",
+        "can_color": true,
         "localDy": 0,
         "z": 1,
         "rot": 180
@@ -1630,7 +1662,7 @@ window.allobjects = function() {
     "portalParticleColor": 16711935,
   },
   "103": {
-    "can_color": false,
+    "can_color": true,
     "type": "hazard",
     "frame": "spike_03_001.png",
     "gridW": 0.5,
@@ -1870,6 +1902,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "123": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_thorn_01_001.png",
     "gridW": 0,
@@ -1879,6 +1912,7 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "124": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_thorn_02_001.png",
     "gridW": 0,
@@ -1888,6 +1922,7 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "125": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_smallBall_01_001.png",
     "gridW": 0,
@@ -1897,6 +1932,7 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "126": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_smallBall_02_001.png",
     "gridW": 0,
@@ -1906,6 +1942,7 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "127": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_smallBall_03_001.png",
     "gridW": 0,
@@ -1914,9 +1951,60 @@ window.allobjects = function() {
     "default_z_layer": 3,
     "default_z_order": 1
   },
-  "128": {
+  "123": {
     "type": "deco",
-    "frame": "d_smallBall_04_001.png",
+    "default_base_color_channel": 1005,
+    "frame": "d_thorn_01_001.png",
+    "gridW": 0,
+    "gridH": 0,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 1
+  },
+  "124": {
+    "type": "deco",
+    "default_base_color_channel": 1005,
+    "frame": "d_thorn_02_001.png",
+    "gridW": 0,
+    "gridH": 0,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 1
+  },
+  "125": {
+    "type": "deco",
+    "default_base_color_channel": 1005,
+    "frame": "d_thorn_03_001.png",
+    "gridW": 0,
+    "gridH": 0,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 1
+  },
+  "126": {
+    "type": "deco",
+    "default_base_color_channel": 1005,
+    "frame": "d_thorn_04_001.png",
+    "gridW": 0,
+    "gridH": 0,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 1
+  },
+  "127": {
+    "type": "deco",
+    "default_base_color_channel": 1005,
+    "frame": "d_thorn_05_001.png",
+    "gridW": 0,
+    "gridH": 0,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 1
+  },
+  "128": {
+    "default_base_color_channel": 1005,
+    "type": "deco",
+    "frame": "d_thorn_06_001.png",
     "gridW": 0,
     "gridH": 0,
     "default_detail_color_channel": -1,
@@ -1924,6 +2012,7 @@ window.allobjects = function() {
     "default_z_order": 1
   },
   "129": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_cloud_03_001.png",
     "gridW": 0,
@@ -1933,6 +2022,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "130": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_cloud_04_001.png",
     "gridW": 0,
@@ -1942,6 +2032,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "131": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_cloud_05_001.png",
     "gridW": 0,
@@ -1951,6 +2042,8 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "132": {
+    "default_base_color_channel": 1006,
+    "audioPulse": true,
     "type": "deco",
     "frame": "d_arrow_01_001.png",
     "gridW": 0,
@@ -1960,6 +2053,8 @@ window.allobjects = function() {
     "default_z_order": 10
   },
   "133": {
+    "default_base_color_channel": 1006,
+    "audioPulse": true,
     "type": "deco",
     "frame": "d_exmark_01_001.png",
     "gridW": 0,
@@ -1969,6 +2064,7 @@ window.allobjects = function() {
     "default_z_order": 10
   },
   "134": {
+    "default_base_color_channel": 1006,
     "type": "deco",
     "frame": "d_art_01_001.png",
     "gridW": 0.46666666865348816,
@@ -1978,16 +2074,26 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "135": {
-    "type": "deco",
-    "frame": "fakeSpike_01_001.png",
+    "type": "hazard",
+    "frame": "pit_b_01_001.png",
     "gridW": 0,
     "gridH": 0,
     "black": true,
-    "default_detail_color_channel": -1,
-    "default_z_layer": 5,
-    "default_z_order": 2
+    "can_color": false,
+    "spriteW": 30,
+    "spriteH": 27,
+    "hitboxScaleX": 0.3,
+    "hitboxScaleY": 0.4,
+    "randomFrames": [
+      "pit_b_01_001.png",
+      "pit_b_02_001.png",
+      "pit_b_03_001.png",
+      "pit_b_04_001.png"
+    ],
   },
   "136": {
+    "default_base_color_channel": 1006,
+    "audioPulse": true,
     "type": "deco",
     "frame": "d_qmark_01_001.png",
     "gridW": 0,
@@ -1997,6 +2103,7 @@ window.allobjects = function() {
     "default_z_order": 10
   },
   "137": {
+    "blend": "additive",
     "type": "deco",
     "frame": "d_wheel_01_001.png",
     "gridW": 1.350000023841858,
@@ -2009,7 +2116,7 @@ window.allobjects = function() {
         "z": -1 //needs to be flipped, not rotated.
       },
     ],
-    "default_detail_color_channel": -1,
+    "default_base_color_channel": 1006,
     "default_z_layer": 3,
     "default_z_order": 9
   },
@@ -2018,7 +2125,7 @@ window.allobjects = function() {
     "frame": "d_wheel_02_001.png",
     "gridW": 1.7000000476837158,
     "gridH": 1.7000000476837158,
-    "default_detail_color_channel": -1,
+    "default_base_color_channel": 1006,
     "default_z_layer": 3,
     "default_z_order": 9
   },
@@ -2027,7 +2134,7 @@ window.allobjects = function() {
     "frame": "d_wheel_03_001.png",
     "gridW": 0,
     "gridH": 0,
-    "default_detail_color_channel": -1,
+    "default_base_color_channel": 1006,
     "default_z_layer": 3,
     "default_z_order": 9
   },
@@ -2064,7 +2171,7 @@ window.allobjects = function() {
     "animInterval": 100
   },
   "143": {
-    "can_color": false,
+    "can_color": true,
     "default_base_color_channel": 1004,
     "frame": "brick_02_001.png",
     "glow_frame": "brick_02_glow_001.png",
@@ -2108,6 +2215,7 @@ window.allobjects = function() {
   "146": {
     "type": "solid",
     "frame": "invis_square_01_001.png",
+    "glow_frame": "invis_square_01_001.png",
     "gridW": 1,
     "gridH": 1,
     "default_detail_color_channel": -1,
@@ -2130,6 +2238,7 @@ window.allobjects = function() {
     "editorOffsetY": 8.15,
   },
   "148": {
+     "blend": "additive",
     "can_color": true,
     "default_base_color_channel": 1006,
     "frame": "none",
@@ -2143,6 +2252,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "d_ball_07_001.png",
         "z": 1,
         "audioScale": true
@@ -2163,6 +2274,8 @@ window.allobjects = function() {
     "default_z_order": 9,
     "children": [
       {
+        "default_base_color_channel": 1006,
+        "can_color": true,
         "frame": "d_ball_08_001.png",
         "z": 1,
         "audioScale": true
@@ -2170,6 +2283,8 @@ window.allobjects = function() {
     ]
   },
   "150": {
+    "default_base_color_channel": 1006,
+    "audioPulse": true,
     "type": "deco",
     "frame": "d_cross_01_001.png",
     "gridW": 0,
@@ -2179,39 +2294,40 @@ window.allobjects = function() {
     "default_z_order": 10
   },
   "151": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_spikeart_01_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 65280,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
   },
   "152": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_spikeart_02_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 65280,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
   },
   "153": {
+    "default_base_color_channel": 1005,
     "type": "deco",
     "frame": "d_spikeart_03_001.png",
     "gridW": 0,
     "gridH": 0,
     "blend": "additive",
-    "tint": 65280,
     "default_detail_color_channel": -1,
     "default_z_layer": 3,
     "default_z_order": 9
   },
   "154": {
+    "blend": "additive",
     "can_color": true,
     "children": [
       {
@@ -2249,6 +2365,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "155": {
+    "blend": "additive",
     "can_color": true,
     "default_base_color_channel": 1005,
     "frame": "d_spikewheel_02_001.png",
@@ -2277,6 +2394,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "157": {
+    "default_base_color_channel": 1007,
     "type": "deco",
     "frame": "d_wave_01_001.png",
     "gridW": 0,
@@ -2286,6 +2404,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "158": {
+    "default_base_color_channel": 1007,
     "type": "deco",
     "frame": "d_wave_02_001.png",
     "gridW": 0,
@@ -2295,6 +2414,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "159": {
+    "default_base_color_channel": 1007,
     "type": "deco",
     "frame": "d_wave_03_001.png",
     "gridW": 0,
@@ -2919,7 +3039,7 @@ window.allobjects = function() {
   },
   "191": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "fakeSpike_01_001.png",
@@ -3008,7 +3128,7 @@ window.allobjects = function() {
   },
   "198": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "fakeSpike_02_001.png",
@@ -3024,7 +3144,7 @@ window.allobjects = function() {
   },
   "199": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "fakeSpike_03_001.png",
@@ -3424,7 +3544,8 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "222": {
-    "can_color": true,
+    "blend": "additive",
+        "can_color": true,
     "children": [
       {
         "frame": "d_roundCloud_01_001.png",
@@ -3461,8 +3582,9 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "223": {
+    "blend": "additive",
     "can_color": true,
-    "default_base_color_channel": 1005,
+        "default_base_color_channel": 1005,
     "frame": "d_roundCloud_02_001.png",
     "glow_frame": "d_roundCloud_02_glow_001.png",
     "gridH": 2.116666555404663,
@@ -3476,8 +3598,9 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "224": {
+    "blend": "additive",
     "can_color": true,
-    "default_base_color_channel": 1005,
+        "default_base_color_channel": 1005,
     "frame": "d_roundCloud_03_001.png",
     "glow_frame": "d_roundCloud_03_glow_001.png",
     "gridH": 1.1666666269302368,
@@ -3644,6 +3767,8 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "236": {
+    "audioPulse": true,
+    "blend": "additive",
     "can_color": true,
     "default_base_color_channel": 1006,
     "frame": "d_circle_01_001.png",
@@ -4191,7 +4316,8 @@ window.allobjects = function() {
         "frame": "lightsquare_04_02_001.png",
         "localDy": 0,
         "tint": 65280,
-        "z": 1
+        "z": 1,
+        "rot": 90
       }
     ],
     "default_base_color_channel": 1004,
@@ -4332,8 +4458,7 @@ window.allobjects = function() {
       {
         "frame": "lightsquare_05_03_color_001.png",
         "localDy": 0,
-        "tint": 52224,
-        "z": -100
+        "z": 1
       }
     ],
     "default_base_color_channel": 1004,
@@ -4354,8 +4479,7 @@ window.allobjects = function() {
       {
         "frame": "lightsquare_05_04_color_001.png",
         "localDy": 0,
-        "tint": 52224,
-        "z": -100
+        "z": 1
       }
     ],
     "default_base_color_channel": 1004,
@@ -4390,7 +4514,6 @@ window.allobjects = function() {
       {
         "frame": "lightsquare_05_01_color_001.png",
         "localDy": 0,
-        "tint": 52224,
         "z": -100
       }
     ],
@@ -4412,7 +4535,6 @@ window.allobjects = function() {
       {
         "frame": "lightsquare_05_01_color_001.png",
         "localDy": 0,
-        "tint": 52224,
         "z": -100
       }
     ],
@@ -4838,6 +4960,7 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "lighttriangle_01_04_color_001.png",
+        "can_color": false,
         "localDy": 0,
         "tint": 0,
         "z": -1
@@ -5263,7 +5386,7 @@ window.allobjects = function() {
   },
   "363": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "children": [
       {
         "frame": "pit_01_slope_01_001.png",
@@ -5376,7 +5499,7 @@ window.allobjects = function() {
   },
   "368": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "pit_04_low_001.png",
@@ -5597,7 +5720,7 @@ window.allobjects = function() {
     "default_z_order": 9
   },
   "392": {
-    "can_color": false,
+    "can_color": true,
     "type": "hazard",
     "frame": "spike_04_001.png",
     "gridW": 0.5,
@@ -5612,7 +5735,7 @@ window.allobjects = function() {
   },
   "393": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "fakeSpike_04_001.png",
@@ -5694,8 +5817,8 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "darkblade_01_color_001.png",
+        "color_channel": "black",
         "localDy": 0,
-        "tint": 52224,
         "z": -100
       },
       {
@@ -5708,6 +5831,7 @@ window.allobjects = function() {
       },
       {
         "frame": "darkblade_01_001.png",
+        "color_channel": "black",
         "localDy": 0,
         "tint": 0,
         "z": 1,
@@ -5730,6 +5854,7 @@ window.allobjects = function() {
     "gridH": 1.4333332777023315,
     "gridW": 1.4333332777023315,
     "spritesheet": "GJ_GameSheet-uhd",
+    "tint": 0,
     "type": "hazard",
     "z": 1,
     "hitbox_radius": 28.899999618530273,
@@ -5748,8 +5873,8 @@ window.allobjects = function() {
       },
       {
         "frame": "darkblade_02_001.png",
+        "color_channel": "black",
         "localDy": 0,
-        "tint": 0,
         "z": -1
       }
     ],
@@ -6254,6 +6379,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "460": {
+    "audioPulse": true,
     "can_color": true,
     "default_base_color_channel": 1006,
     "frame": "d_arrow_02_001.png",
@@ -6900,6 +7026,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "494": {
+    "audioPulse": true,
     "can_color": true,
     "default_base_color_channel": 1005,
     "frame": "d_arrow_03_001.png",
@@ -7086,8 +7213,8 @@ window.allobjects = function() {
   "507": {
     "can_color": true,
     "default_base_color_channel": 1003,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -7243,8 +7370,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -7495,8 +7622,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -7750,8 +7877,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -8005,8 +8132,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -8260,8 +8387,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -8515,8 +8642,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -8770,8 +8897,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -9025,8 +9152,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 3,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -9280,8 +9407,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 3,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -9535,8 +9662,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 3,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -9790,8 +9917,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 3,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -10045,8 +10172,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 3,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -10300,8 +10427,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -10555,8 +10682,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -11375,7 +11502,6 @@ window.allobjects = function() {
     "color_channel": "black",
     "default_base_color_channel": 1004,
     "frame": "pit_07_001.png",
-    "glow_frame": "pit_07_glow_001.png",
     "gridH": 0.5,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -11387,9 +11513,9 @@ window.allobjects = function() {
   },
   "668": {
     "black": true,
-    "can_color": true,
+    "can_color": false,
     "color_channel": "black",
-    "default_base_color_channel": 1004,
+    "default_base_color_channel": 1010,
     "frame": "d_pixelArt01_001_001.png",
     "glow_frame": "d_pixelArt01_001_glow_001.png",
     "gridH": 0.5,
@@ -11500,7 +11626,6 @@ window.allobjects = function() {
         "frame": "blackCogwheel_01_001.png",
         "localDy": 0,
         "cant_color": true,
-        "tint": 65280,
         "z": 1
       },
       {
@@ -11526,8 +11651,6 @@ window.allobjects = function() {
       },
       {
         "frame": "blackCogwheel_01_001.png",
-        "localDy": 0,
-        "tint": 65280,
         "cant_color": true,
         "z": 1,
         "rot": 90
@@ -11536,7 +11659,6 @@ window.allobjects = function() {
         "frame": "blackCogwheel_01_001.png",
         "localDy": 0,
         "cant_color": true,
-        "tint": 65280,
         "z": 1,
         "rot": 180
       },
@@ -11544,7 +11666,6 @@ window.allobjects = function() {
         "frame": "blackCogwheel_01_001.png",
         "localDy": 0,
         "cant_color": true,
-        "tint": 65280,
         "z": 1,
         "rot": 270
       },
@@ -11570,7 +11691,6 @@ window.allobjects = function() {
         "frame": "blackCogwheel_02_001.png",
         "localDy": 0,
         "cant_color": true,
-        "tint": 65280,
         "z": -1
       }
     ],
@@ -12320,7 +12440,7 @@ window.allobjects = function() {
   },
   "719": {
     "can_color": true,
-    "default_base_color_channel": -1,
+    "default_base_color_channel": 1,
     "frame": "pit_07_shine_001.png",
     "glow_frame": "pit_07_shine_glow_001.png",
     "gridH": 0.3166666626930237,
@@ -15442,20 +15562,20 @@ window.allobjects = function() {
         "frame": "GJBeast01_01_001.png",
         "localDy": -28,
         "tint": 0,
-        "z": 1
+        "z": 1,
       },
       {
         "frame": "GJBeast01_02_001.png",
         "localDy": 16,
         "tint": 0,
-        "z": 1
+        "z": 1,
       },
     {
         "frame": "GJBeast01_03_001.png",
         "localDy": -19,
-        "localDx": -4,
+        "localDx": -6,
         "Cant_Color": true,
-        "z": 2
+        "z": 2,
       }
     ]
   },
@@ -15596,6 +15716,7 @@ window.allobjects = function() {
     "animInterval": 75
   },
   "925": {
+    "blend": "additive",
     "can_color": true,
     "children": [
       {
@@ -15630,6 +15751,7 @@ window.allobjects = function() {
     "default_z_order": 2
   },
   "926": {
+    "blend": "additive",
     "can_color": true,
     "children": [
       {
@@ -16008,8 +16130,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -16744,7 +16866,7 @@ window.allobjects = function() {
     "can_color": true,
     "children": [
       {
-        "frame": "block008_topcolor_15_001.png",
+        "frame": "persp_outline_02_001.png",
         "localDy": 0,
         "tint": 52224,
         "z": -100
@@ -16764,8 +16886,8 @@ window.allobjects = function() {
     ],
     "default_base_color_channel": 1004,
     "default_detail_color_channel": 1,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -17774,8 +17896,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -18426,24 +18548,28 @@ window.allobjects = function() {
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -90
+        "rot": -90,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_02_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -180
+        "rot": -180,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_02_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -270
+        "rot": -270,
+        "audioPulse": true,
       }
     ],
     "default_base_color_channel": 1007,
+    "audioPulse": true,
     "frame": "d_pickupCircle_01_001.png",
     "glow_frame": "d_pickupCircle_01_glow_001.png",
     "gridH": 0.75,
@@ -18463,23 +18589,27 @@ window.allobjects = function() {
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -90
+        "rot": -90,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_01_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -180
+        "rot": -180,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_02_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -270
+        "rot": -270,
+        "audioPulse": true,
       }
     ],
+    "audioPulse": true,
     "default_base_color_channel": 1007,
     "frame": "d_pickupCircle_01_001.png",
     "glow_frame": "d_pickupCircle_01_glow_001.png",
@@ -18500,23 +18630,27 @@ window.allobjects = function() {
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -90
+        "rot": -90,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_01_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -180
+        "rot": -180,
+        "audioPulse": true,
       },
       {
         "frame": "d_pickupCircle_01_001.png",
         "localDy": 0,
         "tint": 65280,
         "z": -1,
-        "rot": -270
+        "rot": -270,
+        "audioPulse": true,
       }
     ],
+    "audioPulse": true,
     "default_base_color_channel": 1007,
     "frame": "d_pickupCircle_01_001.png",
     "glow_frame": "d_pickupCircle_01_glow_001.png",
@@ -18684,8 +18818,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -19073,6 +19207,7 @@ window.allobjects = function() {
     "can_color": false,
     "children": [
       {
+        "can_color": true,
         "frame": "block007_color_006_001.png",
         "localDy": 0,
         "tint": 52224,
@@ -24090,7 +24225,7 @@ window.allobjects = function() {
       {
         "frame": "GJBeast02_02_001.png",
         "localDy": 5,
-        "z": 2
+        "z": 2,
       }
     ]
   },
@@ -24112,7 +24247,7 @@ window.allobjects = function() {
       {
         "frame": "GJBeast03_02_001.png",
         "localDy": 0,
-        "z": 2
+        "z": 2,
       }
     ]
   },
@@ -26746,8 +26881,8 @@ window.allobjects = function() {
       }
     ],
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -26817,7 +26952,7 @@ window.allobjects = function() {
     "can_color": true,
     "children": [
       {
-        "frame": "block008_topcolor_15_001.png",
+        "frame": "persp_outline_02_001.png",
         "localDy": 0,
         "tint": 52224,
         "z": -100
@@ -26837,8 +26972,8 @@ window.allobjects = function() {
     ],
     "default_base_color_channel": 1004,
     "default_detail_color_channel": 1,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -27105,8 +27240,8 @@ window.allobjects = function() {
   "1562": {
     "can_color": true,
     "default_base_color_channel": 1004,
-    "frame": "block008_topcolor_15_001.png",
-    "glow_frame": "block008_topcolor_15_glow_001.png",
+    "frame": "persp_outline_02_001.png",
+    "glow_frame": "none",
     "gridH": 0.06666667014360428,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -27283,7 +27418,7 @@ window.allobjects = function() {
         "frame": "GJBeast04_01_001.png",
         "localDy": -10,
         "tint": 0,
-        "z": 1
+        "z": 1,
       },
       {
         "frame": "GJBeast04_02_001.png",
@@ -27491,6 +27626,7 @@ window.allobjects = function() {
     "animInterval": 100
   },
   "1594": {
+    "default_base_color_channel": 1011,
     "type": "ring",
     "frame": "ring_custom_01_001.png",
     "gridW": 1.2,
@@ -30691,7 +30827,7 @@ window.allobjects = function() {
     "gridH": 1,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
-    "type": "deco",
+    "type": "dblock",
     "z": 2,
     "default_detail_color_channel": -1,
     "default_z_layer": 5,
@@ -32374,32 +32510,41 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_scaleFadeRing_01_001.png",
-        "localDy": 0,
+        "localDx": -30,
+        "localDy": -30,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_01_001.png",
-        "localDy": 0,
+        "localDx": 30,
+        "localDy": -30,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_01_001.png",
-        "localDy": 0,
+        "localDx": 30,
+        "localDy": 30,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_01_001.png",
-        "localDy": 0,
+        "localDx": -30,
+        "localDy": 30,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
     ],
     "default_base_color_channel": 1,
-    "frame": "d_scaleFadeRing_01_001.png",
-    "glow_frame": "d_scaleFadeRing_01_glow_001.png",
+    "frame": "emptyFrame.png",
+    "editorFrame": "d_scaleFadeRing_01_001.png",
+    "glow_frame": "emptyFrame.png",
     "gridH": 2,
     "gridW": 2,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -32414,32 +32559,41 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_scaleFadeRing_03_001.png",
-        "localDy": 0,
+        "localDx": -15,
+        "localDy": -15,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_03_001.png",
-        "localDy": 0,
+        "localDx": 15,
+        "localDy": -15,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_03_001.png",
-        "localDy": 0,
+        "localDx": 15,
+        "localDy": 15,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_03_001.png",
-        "localDy": 0,
+        "localDx": -15,
+        "localDy": 15,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
     ],
     "default_base_color_channel": 1,
-    "frame": "d_scaleFadeRing_03_001.png",
-    "glow_frame": "d_scaleFadeRing_03_glow_001.png",
+    "frame": "emptyFrame.png",
+    "editorFrame": "d_scaleFadeRing_03_001.png",
+    "glow_frame": "emptyFrame.png",
     "gridH": 1,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -32454,32 +32608,41 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_scaleFadeRing_02_001.png",
-        "localDy": 0,
+        "localDx": -30,
+        "localDy": -30,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_02_001.png",
-        "localDy": 0,
+        "localDx": 30,
+        "localDy": -30,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_02_001.png",
-        "localDy": 0,
+        "localDx": 30,
+        "localDy": 30,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_02_001.png",
-        "localDy": 0,
+        "localDx": -30,
+        "localDy": 30,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
     ],
     "default_base_color_channel": 1,
-    "frame": "d_scaleFadeRing_02_001.png",
-    "glow_frame": "d_scaleFadeRing_02_glow_001.png",
+    "frame": "emptyFrame.png",
+    "editorFrame": "d_scaleFadeRing_02_001.png",
+    "glow_frame": "emptyFrame.png",
     "gridH": 2,
     "gridW": 2,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -32494,32 +32657,41 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_scaleFadeRing_04_001.png",
-        "localDy": 0,
+        "localDx": -15,
+        "localDy": -15,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_04_001.png",
-        "localDy": 0,
+        "localDx": 15,
+        "localDy": -15,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_04_001.png",
-        "localDy": 0,
+        "localDx": 15,
+        "localDy": 15,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_scaleFadeRing_04_001.png",
-        "localDy": 0,
+        "localDx": -15,
+        "localDy": 15,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
     ],
     "default_base_color_channel": 1,
-    "frame": "d_scaleFadeRing_04_001.png",
-    "glow_frame": "d_scaleFadeRing_04_glow_001.png",
+    "frame": "emptyFrame.png",
+    "editorFrame": "d_scaleFadeRing_04_001.png",
+    "glow_frame": "emptyFrame.png",
     "gridH": 1,
     "gridW": 1,
     "spritesheet": "GJ_GameSheet-uhd",
@@ -33468,25 +33640,33 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_gradient_02_001.png",
-        "localDy": 0,
+        "localDx": -20,
+        "localDy": -20,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_02_001.png",
-        "localDy": 0,
+        "localDx": 20,
+        "localDy": -20,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_02_001.png",
-        "localDy": 0,
+        "localDx": 20,
+        "localDy": 20,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_02_001.png",
-        "localDy": 0,
+        "localDx": -20,
+        "localDy": 20,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
@@ -33508,25 +33688,33 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_gradient_b_02_001.png",
-        "localDy": 0,
+        "localDx": -10,
+        "localDy": -10,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_b_02_001.png",
-        "localDy": 0,
+        "localDx": 10,
+        "localDy": -10,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_b_02_001.png",
-        "localDy": 0,
+        "localDx": 10,
+        "localDy": 10,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_b_02_001.png",
-        "localDy": 0,
+        "localDx": -10,
+        "localDy": 10,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
@@ -33548,25 +33736,33 @@ window.allobjects = function() {
     "children": [
       {
         "frame": "d_gradient_c_02_001.png",
-        "localDy": 0,
+        "localDx": -29.5,
+        "localDy": -29.5,
+        "rot": 0,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_c_02_001.png",
-        "localDy": 0,
+        "localDx": 29.5,
+        "localDy": -29.5,
+        "rot": 90,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_c_02_001.png",
-        "localDy": 0,
+        "localDx": 29.5,
+        "localDy": 29.5,
+        "rot": 180,
         "tint": 65280,
         "z": -1
       },
       {
         "frame": "d_gradient_c_02_001.png",
-        "localDy": 0,
+        "localDx": -29.5,
+        "localDy": 29.5,
+        "rot": 270,
         "tint": 65280,
         "z": -1
       }
@@ -34330,7 +34526,7 @@ window.allobjects = function() {
     "gridW": 1.1166666746139526,
     "spritesheet": "GJ_GameSheet02-uhd",
     "type": "portal",
-    "sub": "fly",
+    "sub": "swing",
     "z": 10,
     "default_detail_color_channel": -1,
     "default_z_layer": 5,
@@ -34538,12 +34734,12 @@ window.allobjects = function() {
       {
         "frame": "GJBeast05_04_001.png",
         "localDy": -10,
-        "z": 2
+        "z": 2,
       },
       {
         "frame": "GJBeast05_05_001.png",
         "localDy": 10,
-        "z": 2
+        "z": 2,
       }
     ]
   },
@@ -54612,7 +54808,7 @@ window.allobjects = function() {
     "editorFrame": "edit_eAreaStopBtn_001.png"
   },
   "3027": {
-    "can_color": false,
+    "can_color": true,
     "children": [
       {
         "frame": "teleportRing_color_001.png",
@@ -54621,7 +54817,7 @@ window.allobjects = function() {
         "z": -100
       }
     ],
-    "default_base_color_channel": 0,
+    "default_base_color_channel": 1011,
     "default_detail_color_channel": 1,
     "frame": "teleportRing_001.png",
     "glow_frame": "teleportRing_glow_001.png",
@@ -66721,6 +66917,7 @@ window.allobjects = function() {
     "default_z_order": -5
   },
   "3630": {
+    "audioPulse": true,
     "can_color": true,
     "default_base_color_channel": 1,
     "frame": "d_arrow_01_001.png",
@@ -66735,6 +66932,7 @@ window.allobjects = function() {
     "default_z_order": -5
   },
   "3631": {
+    "audioPulse": true,
     "can_color": true,
     "default_base_color_channel": 1,
     "frame": "d_arrow_02_001.png",
@@ -66749,6 +66947,7 @@ window.allobjects = function() {
     "default_z_order": -5
   },
   "3632": {
+    "audioPulse": true,
     "can_color": true,
     "default_base_color_channel": 1,
     "frame": "d_arrow_03_001.png",
@@ -66919,6 +67118,20 @@ window.allobjects = function() {
     "default_z_layer": 5,
     "default_z_order": 2,
     "editorFrame": "edit_ePlayerTouchBtn_001.png"
+  },
+  "3644": {
+    "can_color": false,
+    "default_base_color_channel": 0,
+    "frame": "toggleRing_001.png",
+    "glow_frame": "toggleRing_glow_001.png",
+    "gridH": 1,
+    "gridW": 1,
+    "spritesheet": "GJ_GameSheet-uhd",
+    "type": "ring",
+    "z": 12,
+    "default_detail_color_channel": -1,
+    "default_z_layer": 3,
+    "default_z_order": 12
   },
   "3645": {
     "can_color": false,
